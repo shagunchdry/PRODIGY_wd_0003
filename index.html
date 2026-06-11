@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Tic-Tac-Toe | Shagun Sirohi</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#0f172a;
+    color:white;
+}
+
+.container{
+    text-align:center;
+    background:#1e293b;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 0 30px rgba(0,255,255,0.2);
+    width:360px;
+}
+
+h1{
+    color:#22d3ee;
+    margin-bottom:10px;
+    text-shadow:0 0 10px #22d3ee;
+}
+
+.creator{
+    color:#cbd5e1;
+    margin-bottom:20px;
+}
+
+#status{
+    font-size:20px;
+    margin-bottom:20px;
+    color:#facc15;
+}
+
+.board{
+    display:grid;
+    grid-template-columns:repeat(3,90px);
+    gap:12px;
+    justify-content:center;
+}
+
+.cell{
+    width:90px;
+    height:90px;
+    background:#334155;
+    border-radius:15px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:40px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.cell:hover{
+    transform:scale(1.05);
+    background:#475569;
+}
+
+button{
+    margin-top:25px;
+    padding:12px 25px;
+    border:none;
+    border-radius:12px;
+    background:#22d3ee;
+    color:#0f172a;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+footer{
+    margin-top:20px;
+    color:#94a3b8;
+    font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎮 Tic-Tac-Toe</h1>
+
+    <div class="creator">
+        Created by <strong>Shagun Sirohi</strong>
+    </div>
+
+    <div id="status">
+        Player X's Turn
+    </div>
+
+    <div class="board">
+        <div class="cell" data-index="0"></div>
+        <div class="cell" data-index="1"></div>
+        <div class="cell" data-index="2"></div>
+        <div class="cell" data-index="3"></div>
+        <div class="cell" data-index="4"></div>
+        <div class="cell" data-index="5"></div>
+        <div class="cell" data-index="6"></div>
+        <div class="cell" data-index="7"></div>
+        <div class="cell" data-index="8"></div>
+    </div>
+
+    <button onclick="resetGame()">🎮 New Game</button>
+
+    <footer>
+        PRODIGY INFOTECH - Task 03
+    </footer>
+
+</div>
+
+<script>
+const cells = document.querySelectorAll(".cell");
+const statusText = document.getElementById("status");
+
+let board = ["","","","","","","","",""];
+let currentPlayer = "X";
+let gameActive = true;
+
+const winPatterns = [
+    [0,1,2],
+    [3,4,5],
+    [6,7,8],
+    [0,3,6],
+    [1,4,7],
+    [2,5,8],
+    [0,4,8],
+    [2,4,6]
+];
+
+cells.forEach(cell => {
+    cell.addEventListener("click", handleClick);
+});
+
+function handleClick() {
+    const index = this.dataset.index;
+
+    if(board[index] !== "" || !gameActive){
+        return;
+    }
+
+    board[index] = currentPlayer;
+    this.textContent = currentPlayer;
+
+    checkWinner();
+}
+
+function checkWinner() {
+
+    for(let pattern of winPatterns){
+
+        let [a,b,c] = pattern;
+
+        if(
+            board[a] &&
+            board[a] === board[b] &&
+            board[a] === board[c]
+        ){
+            statusText.textContent =
+                "🏆 Player " + currentPlayer + " Wins! 🎉";
+            gameActive = false;
+            return;
+        }
+    }
+
+    if(!board.includes("")){
+        statusText.textContent = "🤝 Match Draw!";
+        gameActive = false;
+        return;
+    }
+
+    currentPlayer = currentPlayer === "X" ? "O" : "X";
+
+    statusText.textContent =
+        "Player " + currentPlayer + "'s Turn";
+}
+
+function resetGame(){
+    board = ["","","","","","","","",""];
+    currentPlayer = "X";
+    gameActive = true;
+
+    statusText.textContent = "Player X's Turn";
+
+    cells.forEach(cell => {
+        cell.textContent = "";
+    });
+}
+</script>
+
+</body>
+</html>
